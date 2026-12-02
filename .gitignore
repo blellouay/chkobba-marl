@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Virtual environment
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Environment variables
+.env
+
+# Trained models
+models/
+checkpoints/
+*.pt
+*.pth
+
+# Training logs
+logs/
+runs/
+
+# Generated benchmark data
+results/*.csv
+
+# Jupyter
+.ipynb_checkpoints/
