@@ -1,35 +1,49 @@
 
-from agents.random_agent import RandomAgent
-from evaluation.simulator import Simulator
+from game.game_engine import GameEngine
+
+from agents.observation import Observation
+from agents.heuristic_agent import HeuristicAgent
 
 
-agents = [
-    RandomAgent(i, seed=100 + i)
-    for i in range(4)
-]
+engine = GameEngine(seed=42)
 
-simulator = Simulator(
-    target_score=21
-)
+engine.start_match()
 
-result = simulator.play_match(
-    agents,
+agent = HeuristicAgent(
+    agent_id=0,
     seed=42
 )
 
-print("\n--- Match results ---")
+observation = Observation.from_engine(
+    engine
+)
 
-print("Winner:", result.winner)
+engine.render(show_hands=True)
 
-print("Team 0 score:", result.team0_score)
-print("Team 1 score:", result.team1_score)
+print("\n--- Action evaluation ---")
 
-print("Rounds:", result.rounds)
-print("Total moves:", result.total_moves)
+for action in observation.legal_actions:
 
-print("Team 0 Chkobbas:", result.team0_chkobbas)
-print("Team 1 Chkobbas:", result.team1_chkobbas)
+    score = agent.evaluate_action(
+        observation,
+        action
+    )
 
-print("Truncated:", result.truncated)
+    danger = agent._estimate_danger(
+        observation,
+        action
+    )
+
+    print(f"\nAction: {action}")
+
+    print(f"Score: {score:.3f}")
+
+    print(f"Danger: {danger:.2%}")
+
+best_action = agent.select_action(
+    observation
+)
+
+print("\nSelected action:", best_action)
 
 
